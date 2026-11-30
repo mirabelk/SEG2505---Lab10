@@ -1,16 +1,18 @@
 version: 2.1
 
 jobs:
-  verification:
+  tests-unitaires:
     docker:
-      - image: cimg/base:stable
+      - image: cimg/android:2026.11
     steps:
       - checkout
       - run:
-          name: Vérifier le démarrage du pipeline
-          command: echo "Le pipeline CircleCI du lab 10 fonctionne."
+          name: Exécuter les tests unitaires Android
+          command: bash ./gradlew :app:testDebugUnitTest
+      - store_test_results:
+          path: app/build/test-results/testDebugUnitTest
 
 workflows:
   build-and-test:
     jobs:
-      - verification
+      - tests-unitaires
