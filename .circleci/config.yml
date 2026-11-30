@@ -1,0 +1,16 @@
+version: 2.1
+
+jobs:
+  verification:
+    docker:
+      - image: cimg/base:stable
+    steps:
+      - checkout
+      - run:
+          name: Vérifier le démarrage du pipeline
+          command: echo "Le pipeline CircleCI du lab 10 fonctionne."
+
+workflows:
+  build-and-test:
+    jobs:
+      - verification
